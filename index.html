@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HisabSaathi | Voice Ledger</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">ह</span><div><strong>HisabSaathi</strong><small>Your voice-first business ledger</small></div></div>
+  <nav><a class="active" href="/">Home</a><a href="/ledger">Customer Ledger</a><a href="/summary">Daily Summary</a></nav>
+</header>
+<main class="container">
+  <section class="welcome"><div><p class="eyebrow">NAMASTE, SHOPKEEPER</p><h1>Apna hisaab, apni awaaz.</h1><p class="muted">Record transactions, track udhaar and understand your daily business.</p></div><span class="date-pill" id="todayLabel"></span></section>
+  <section class="stats-grid" id="statsGrid">
+    <article class="stat-card"><span>Today's sales</span><strong id="totalSales">₹0</strong><small>Cash + credit sales</small></article>
+    <article class="stat-card"><span>Credit sales</span><strong id="creditSales">₹0</strong><small>Today's udhaar</small></article>
+    <article class="stat-card"><span>Payments received</span><strong id="payments">₹0</strong><small>Collected today</small></article>
+    <article class="stat-card"><span>Outstanding udhaar</span><strong id="outstanding">₹0</strong><small>Pending customer balances</small></article>
+  </section>
+  <section class="main-grid">
+    <article class="panel voice-panel">
+      <div class="panel-heading"><div><p class="eyebrow">QUICK ENTRY</p><h2>Bolkar entry karein</h2></div><span class="live-dot">● Ready</span></div>
+      <p class="muted">Try: “Ramesh ko teen fans 5400 rupaye ke udhaar diye.”</p>
+      <button id="micButton" class="mic-button" type="button"><span>🎙</span><strong>Tap to speak</strong><small>Hindi / Hinglish</small></button>
+      <p id="voiceStatus" class="status" aria-live="polite">Microphone is ready. You can also type below.</p>
+      <div class="manual-box"><label for="utterance">Or enter what you would say</label><div class="input-row"><input id="utterance" placeholder="Ramesh ko 5400 rupaye udhaar diye"><button id="parseButton" class="primary">Review</button></div></div>
+      <div id="reviewBox" class="review-box hidden">
+        <h3>Please confirm this entry</h3>
+        <div id="reviewText" class="review-summary"></div>
+        <div class="review-fields">
+          <label>Customer<input id="reviewCustomer"></label>
+          <label>Item / description<input id="reviewItem"></label>
+          <label>Amount (₹)<input id="reviewAmount" type="number" min="1" step="0.01"></label>
+          <label>Type<select id="reviewType"><option value="credit">Credit / Udhaar</option><option value="cash">Cash sale</option><option value="payment">Payment received</option><option value="expense">Expense</option></select></label>
+        </div>
+        <div class="button-row"><button id="confirmButton" class="primary">Confirm and save</button><button id="cancelButton" class="secondary">Cancel</button></div>
+      </div>
+    </article>
+    <article class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">YOUR BUSINESS</p><h2>Quick actions</h2></div></div>
+      <div class="action-list">
+        <a href="/ledger" class="action"><span class="action-icon">👥</span><span><b>Customer ledger</b><small>Check who owes you money</small></span><span>›</span></a>
+        <a href="/summary" class="action"><span class="action-icon">📊</span><span><b>Daily summary</b><small>Sales, collections and expenses</small></span><span>›</span></a>
+      </div>
+      <div class="tip-card"><b>HisabSaathi tip</b><p>Always listen to the read-back and confirm the amount before saving a transaction.</p></div>
+    </article>
+  </section>
+  <section class="panel">
+    <div class="panel-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Latest transactions</h2></div><a href="/ledger" class="text-link">View ledger →</a></div>
+    <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Description</th><th>Type</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead><tbody id="recentRows"><tr><td colspan="6" class="empty">No transactions yet. Add your first entry above.</td></tr></tbody></table></div>
+  </section>
+</main>
+<div id="toast" class="toast" role="status"></div>
+<script src="/static/js/voice.js"></script>
+</body></html>

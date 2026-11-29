@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Daily Summary | HisabSaathi</title><link rel="stylesheet" href="/static/css/style.css"></head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-mark">ह</span><div><strong>HisabSaathi</strong><small>Your voice-first business ledger</small></div></div><nav><a href="/">Home</a><a href="/ledger">Customer Ledger</a><a class="active" href="/summary">Daily Summary</a></nav></header>
+<main class="container"><section class="welcome"><div><p class="eyebrow">BUSINESS OVERVIEW</p><h1>Daily summary</h1><p class="muted">A simple view of today's business activity.</p></div><span class="date-pill" id="summaryDate"></span></section>
+<section class="stats-grid summary-stats">
+<article class="stat-card"><span>Total sales</span><strong id="sSales">₹0</strong><small>Cash + credit</small></article>
+<article class="stat-card"><span>Cash sales</span><strong id="sCash">₹0</strong><small>Paid immediately</small></article>
+<article class="stat-card"><span>Credit sales</span><strong id="sCredit">₹0</strong><small>Udhaar recorded</small></article>
+<article class="stat-card"><span>Payments received</span><strong id="sPayments">₹0</strong><small>Customer collections</small></article>
+<article class="stat-card"><span>Expenses</span><strong id="sExpenses">₹0</strong><small>Shop expenses</small></article>
+<article class="stat-card"><span>Outstanding</span><strong id="sOutstanding">₹0</strong><small>Net customer balances</small></article>
+</section><section class="panel"><h2>How to read this summary</h2><p class="muted">Cash sales and credit sales are shown separately. Payments received reduce outstanding customer balances but are not counted again as new sales. Expenses are tracked separately and do not reduce customer balances.</p><p id="txCount" class="summary-count"></p></section></main><script src="/static/js/summary.js"></script></body></html>

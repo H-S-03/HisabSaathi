@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+hisabsaathi.db
+*.db
+data/
+.env
+*.log

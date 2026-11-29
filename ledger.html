@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Customer Ledger | HisabSaathi</title><link rel="stylesheet" href="/static/css/style.css"></head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-mark">ह</span><div><strong>HisabSaathi</strong><small>Your voice-first business ledger</small></div></div><nav><a href="/">Home</a><a class="active" href="/ledger">Customer Ledger</a><a href="/summary">Daily Summary</a></nav></header>
+<main class="container"><section class="welcome"><div><p class="eyebrow">CUSTOMER RECORDS</p><h1>Customer ledger</h1><p class="muted">Search a customer to view their transaction history and balance.</p></div></section>
+<section class="panel"><div class="input-row"><input id="customerSearch" placeholder="Enter customer name, e.g. Ramesh"><button id="searchCustomer" class="primary">Search</button></div><div id="customerResult" class="ledger-result"><p class="muted">Search a customer to see their ledger.</p></div></section>
+<section class="panel"><div class="panel-heading"><div><p class="eyebrow">ALL ACTIVITY</p><h2>Recent transactions</h2></div></div><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Description</th><th>Type</th><th>Amount</th><th>Date</th><th>Action</th></tr></thead><tbody id="allRows"></tbody></table></div></section></main>
+<div id="toast" class="toast"></div><script src="/static/js/ledger.js"></script></body></html>
