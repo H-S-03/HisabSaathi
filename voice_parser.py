@@ -1,3 +1,4 @@
+
 import re
 
 NUMBER_WORDS = {
@@ -58,10 +59,12 @@ def _detect_type(text):
 
     return "credit"
 
+
 def _extract_amount(text):
     lowered = text.lower().replace(",", "")
 
     spoken_amounts = [
+        (r"\b(paanch sau|panch sau|panchso|paanchso|five hundred|पांच सौ|पाँच सौ)\b", 500),
         (r"\b(dhai sau|ढाई सौ)\b", 250),
         (r"\b(ek sau|एक सौ)\b", 100),
         (r"\b(do sau|दो सौ)\b", 200),
@@ -101,7 +104,6 @@ def _extract_amount(text):
 def _extract_quantity(text):
     lowered = text.lower()
 
-    # Quantity written as a digit immediately before a product.
     match = re.search(
         r"\b(\d+)\s+(?=(?:fans?|coolers?|items?|units?|pieces?|pcs?)\b)",
         lowered,
@@ -110,7 +112,6 @@ def _extract_quantity(text):
     if match:
         return int(match.group(1))
 
-    # Quantity written in Hindi/Hinglish words before a product.
     product_words = [
         "fans", "fan", "coolers", "cooler",
         "items", "units", "pieces", "pcs",
@@ -127,7 +128,6 @@ def _extract_quantity(text):
             if word in NUMBER_WORDS:
                 return NUMBER_WORDS[word]
 
-    # Hindi numeric quantity before a product.
     for product in ["पंखे", "कूलर"]:
         match = re.search(
             r"([०-९]+)\s*" + product,
@@ -140,8 +140,8 @@ def _extract_quantity(text):
 
     return None
 
+
 def _extract_customer(text):
-    # Customer followed by ko / se / ji ko / ji se
     patterns = [
         r"^\s*([\w\u0900-\u097F]+(?:\s+(?:ji|bhai|जी|भाई))?)\s+(?:ko|se|ji ko|ji se|जी को|जी से)\b",
         r"(?:customer|grahak)\s+([\w\u0900-\u097F]+)",
@@ -152,7 +152,6 @@ def _extract_customer(text):
         if match:
             return match.group(1).strip().title()
 
-    # Do not automatically assign Walk-in Customer.
     return ""
 
 
@@ -166,7 +165,8 @@ def _extract_item(text):
         "saat", "aath", "nau", "das",
         "तीन", "एक", "दो", "चार", "पांच", "पाँच",
         "को", "से", "के", "का", "की", "में",
-        "udhaar", "diye", "diya", "di", "rupaye",
+        "udhaar", "diye", "diya", "di", "die",
+        "rupay", "rupee", "rupaye", "sau",
         "rupees", "rs", "cash", "credit", "payment",
         "mila", "mile", "received", "kharcha", "expense",
         "खर्च", "उधार", "दिए", "दिया", "रुपये",
@@ -185,6 +185,7 @@ def _extract_item(text):
     ]
 
     return candidates[0] if candidates else ""
+
 
 def parse_utterance(text):
     text = (text or "").strip()
@@ -210,7 +211,6 @@ def parse_utterance(text):
         customer = "Shop Expense"
         item = ""
 
-    # Cash sales without a named customer can use Walk-in Customer.
     if tx_type == "cash" and not customer:
         customer = "Walk-in Customer"
 
@@ -239,4 +239,3 @@ def parse_utterance(text):
             f"₹{amount:,.2f}, {tx_type}. Please confirm."
         ),
     }
-
